@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-site="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IRS Jovem 2026: simulador da isenção e do salário líquido (10 anos, até aos 35)</title>
+<meta name="description" content="Simulador do IRS Jovem 2026: 100% de isenção no 1.º ano, 75% do 2.º ao 4.º, 50% do 5.º ao 7.º e 25% do 8.º ao 10.º, com o limite de 55 × IAS (29 542,15 €). Veja o IRS a pagar, a taxa efetiva e o líquido mensal. Gratuito.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/pt-calc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#0b5d3b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IRS Jovem Lab">
+<meta property="og:title" content="IRS Jovem 2026: simulador da isenção e do salário líquido">
+<meta property="og:description" content="Introduza o salário e o ano de gozo: veja a isenção, o IRS a pagar e o líquido mensal, ano a ano.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/pt-calc/">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5d3b'/%3E%3Ctext x='32' y='45' font-size='30' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EIJ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Simulador do IRS Jovem 2026",
+  "url":"https://jwrkh0943-ctrl.github.io/pt-calc/",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Qualquer navegador",
+  "browserRequirements":"JavaScript necessário",
+  "inLanguage":"pt-PT",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+  "description":"Calcula a isenção parcial de IRS do regime IRS Jovem (artigo 12.º-B do CIRS), o IRS anual a pagar com e sem o regime e o rendimento líquido mensal, com o limite de 55 vezes o IAS.",
+  "featureList":["Isenção de 100% a 25% conforme o ano de gozo","Limite de 55 × IAS (29 542,15 € em 2026)","IRS com taxa média e parte isenta englobada","Escalões de IRS 2026 do continente, Açores e Madeira","Líquido mensal a 12 e a 14 meses","Tabela de poupança nos 10 anos"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Ferramentas fiscais gratuitas","item":"https://jwrkh0943-ctrl.github.io/"},
+    {"@type":"ListItem","position":2,"name":"IRS Jovem 2026","item":"https://jwrkh0943-ctrl.github.io/pt-calc/"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Quem tem direito ao IRS Jovem em 2026?","acceptedAnswer":{"@type":"Answer","text":"Quem tiver até 35 anos em 31 de dezembro do ano dos rendimentos, não seja dependente de um agregado familiar, obtenha rendimentos das categorias A (trabalho dependente) ou B (trabalho independente) e opte pelo regime na declaração de IRS. A opção é anual."}},
+    {"@type":"Question","name":"Qual é o limite da isenção em 2026?","acceptedAnswer":{"@type":"Answer","text":"A parte isenta não pode exceder 55 vezes o IAS. Em 2026, com o IAS de 537,13 €, o limite é de 29 542,15 € por ano. Com o IAS previsto para 2027 (554,86 €), o limite passaria a cerca de 30 517,30 €, mas esse valor só vale depois de publicado."}},
+    {"@type":"Question","name":"Porque é que a poupança não é igual à percentagem de isenção?","acceptedAnswer":{"@type":"Answer","text":"Porque o rendimento isento continua a contar para determinar a taxa de IRS. A lei calcula o imposto como se todo o rendimento fosse tributado, apura uma taxa média e aplica essa taxa só à parte não isenta. A poupança é real, mas cresce menos do que a percentagem nominal, sobretudo em salários que já sobem de escalão."}},
+    {"@type":"Question","name":"Os anos sem trabalho contam para os 10 anos?","acceptedAnswer":{"@type":"Answer","text":"Não. Contam apenas os anos com rendimentos das categorias A ou B em que faz a opção. Se parar de trabalhar e voltar depois, retoma os anos que faltavam, até perfazer 10, mas nunca depois de ultrapassar os 35 anos."}},
+    {"@type":"Question","name":"A isenção aplica-se a recibos verdes?","acceptedAnswer":{"@type":"Answer","text":"Sim, a rendimentos da categoria B. Nesse caso o rendimento tributável é apurado com o coeficiente da atividade (0,75 para prestações de serviços) antes de aplicar a isenção; é por isso que a poupança em recibos verdes costuma ser menor do que num salário do mesmo valor."}},
+    {"@type":"Question","name":"O IRS Jovem acumula com o regime dos residentes não habituais?","acceptedAnswer":{"@type":"Answer","text":"Não. Ficam de fora quem beneficie ou tenha beneficiado do RNH, do incentivo fiscal à investigação científica e inovação, do regime dos ex-residentes, ou quem tenha a situação tributária não regularizada."}},
+    {"@type":"Question","name":"Como peço o IRS Jovem?","acceptedAnswer":{"@type":"Answer","text":"A opção faz-se na declaração anual de rendimentos (Modelo 3), no anexo A ou B, e é feita ano a ano. No IRS Automático a Autoridade Tributária avisa quando há indícios de que pode beneficiar; se aceitar, a isenção é aplicada nesse ano."}},
+    {"@type":"Question","name":"Os valores apresentados são o meu IRS final?","acceptedAnswer":{"@type":"Answer","text":"Não. É uma estimativa para residentes fiscais em Portugal, com a dedução específica da categoria A, a dedução de 250 € de despesas gerais e 600 € por dependente. Faltam deduções à coleta pessoais (saúde, educação, habitação), retenções na fonte, tributação conjunta com outros rendimentos e eventuais rendimentos de outras categorias. Confirme na declaração ou com um contabilista."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">IJ</span> IRS Jovem Lab</a>
+    <nav class="topnav" aria-label="Navegação principal">
+      <a href="#simulador">Simulador</a>
+      <a href="#tabela">Os 10 anos</a>
+      <a href="#como">Como se calcula</a>
+      <a href="#limites">Limites 2026</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span> Atualizado a 3 de dezembro de 2026 · OE2026 e Decreto-Lei n.º 212/2026</span>
+    <h1>IRS Jovem 2026: quanto da isenção <em>chega mesmo</em> ao seu salário</h1>
+    <p class="lead">A isenção é de 100% no 1.º ano, 75% do 2.º ao 4.º, 50% do 5.º ao 7.º e 25% do 8.º ao 10.º, mas o rendimento isento continua a contar para a taxa de IRS. Este simulador faz a conta completa — escalões, taxa média, limite de 55 × IAS — e mostra o IRS e o líquido mensal, ano a ano.</p>
+    <div class="stats">
+      <div class="stat"><b>29 542,15 €</b><span>Limite anual da isenção em 2026 (55 × IAS de 537,13 €)</span></div>
+      <div class="stat"><b>10 anos</b><span>Duração máxima, sem nunca passar dos 35 anos de idade</span></div>
+      <div class="stat"><b>12,2% – 34,6%</b><span>Taxas dos 6 primeiros escalões depois da descida do DL 212/2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="simulador">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Simulador</h2>
+      <p class="sub">Tudo é calculado no seu navegador. Nada é enviado, não há registo nem conta.</p>
+    </div>
+
+    <div class="checker-grid">
+      <form class="card" id="form" autocomplete="off">
+        <h3>Os seus dados</h3>
+
+        <div class="field">
+          <label for="gross">Rendimento bruto anual (€)</label>
+          <input type="number" id="gross" inputmode="decimal" min="0" max="500000" step="100" value="24500">
+          <p class="hint" id="grossHint">24 500 € por ano = 1 750 € × 14 meses. Inclua subsídios de férias e de Natal.</p>
+        </div>
+
+        <div class="field">
+          <label for="cat">Tipo de rendimento</label>
+          <select id="cat">
+            <option value="A" selected>Trabalho dependente (categoria A)</option>
+            <option value="B">Recibos verdes (categoria B, coeficiente 0,75)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="year">Ano de gozo do IRS Jovem</label>
+          <select id="year">
+            <option value="1">1.º ano — 100% isento</option>
+            <option value="2">2.º ano — 75% isento</option>
+            <option value="3">3.º ano — 75% isento</option>
+            <option value="4">4.º ano — 75% isento</option>
+            <option value="5" selected>5.º ano — 50% isento</option>
+            <option value="6">6.º ano — 50% isento</option>
+            <option value="7">7.º ano — 50% isento</option>
+            <option value="8">8.º ano — 25% isento</option>
+            <option value="9">9.º ano — 25% isento</option>
+            <option value="10">10.º ano — 25% isento</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="age">Idade em 31 de dezembro</label>
+          <input type="number" id="age" min="16" max="70" step="1" value="27">
+        </div>
+
+        <div class="field">
+          <label for="region">Região</label>
+          <select id="region">
+            <option value="continente" selected>Continente</option>
+            <option value="acores">Açores (taxas 30% mais baixas)</option>
+            <option value="madeira">Madeira (taxas 30% mais baixas)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="situation">Situação familiar</label>
+          <select id="situation">
+            <option value="single" selected>Solteiro, não casado (1 titular)</option>
+            <option value="joint">Casado, os dois com rendimentos (tributação conjunta)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dep">Dependentes a cargo</label>
+          <select id="dep">
+            <option value="0" selected>0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5 ou mais</option>
+          </select>
+          <p class="hint">Dedução de 600 € à coleta por dependente (726 € se tiver até 3 anos — não modelado).</p>
+        </div>
+
+        <label class="check"><input type="checkbox" id="minex" checked> Aplicar o mínimo de existência (12 880 € em 2026)</label>
+
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary" id="calc">Calcular</button>
+          <button type="reset" class="btn btn-quiet" id="reset">Limpar</button>
+        </div>
+        <noscript><p class="hint">Este simulador precisa de JavaScript ativo.</p></noscript>
+      </form>
+
+      <div class="card result-card" id="resultCard">
+        <div class="res-head">
+          <h3>Resultado</h3>
+          <span class="score" id="yearPill"><b>5.º ano</b><span>50% isento</span></span>
+        </div>
+
+        <div class="verdict good" id="verdict">
+          <span class="v-label">Poupança de IRS com o IRS Jovem</span>
+          <strong id="savingBig">— €</strong>
+          <span class="v-days" id="savingMonth">— €/mês</span>
+        </div>
+        <p class="v-why" id="verdictWhy">Preencha os dados para ver a conta.</p>
+
+        <div class="kpis" style="margin-top:14px">
+          <div><span>Rendimento isento</span><b id="kExempt">—</b></div>
+          <div><span>IRS sem o regime</span><b id="kIrsBase">—</b></div>
+          <div><span>IRS com o regime</span><b id="kIrs">—</b></div>
+          <div><span>Taxa efetiva de IRS</span><b id="kRate">—</b></div>
+          <div><span>Líquido mensal (14 meses)</span><b id="kNet14">—</b></div>
+          <div><span>Líquido anual</span><b id="kNet">—</b></div>
+        </div>
+
+        <p class="mini-h">A conta por dentro</p>
+        <ul class="res-list" id="breakdown"></ul>
+        <div class="callout" id="resCaveat" style="margin-top:12px">
+          <span class="ci">i</span>
+          <span>Estimativa para residentes fiscais em Portugal. Não inclui deduções à coleta pessoais, retenções na fonte nem outros rendimentos.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tabela">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Os 10 anos, com o mesmo salário</h2>
+      <p class="sub">A percentagem muda; o limite de 55 × IAS é o mesmo em todos os anos. Clique numa linha para carregar esse ano no simulador.</p>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap" style="margin-top:0">
+        <table class="srctbl" id="yearTable">
+          <thead>
+            <tr><th>Ano</th><th>Isenção</th><th>Valor isento</th><th>IRS a pagar</th><th>Líquido anual</th><th>Poupança vs. sem regime</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="small" id="tableNote">Valores com o rendimento atual, sem alterações de salário. O IRS de cada ano é calculado com a taxa média desse mesmo ano.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Como o IRS Jovem é calculado em 2026</h2>
+      <p class="sub">O método do artigo 12.º-B do CIRS: englobar o rendimento isento para achar a taxa, e aplicar essa taxa só à parte tributada.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Os seis passos do cálculo</h3>
+        <ul class="checklist">
+          <li><b>Rendimento coletável total:</b> rendimento bruto menos a dedução específica da categoria A (8,54 × IAS = 4 587,09 € em 2026, ou as contribuições para a Segurança Social, se forem maiores).</li>
+          <li><b>Coleta total:</b> aplicam-se os escalões a esse rendimento inteiro, como se não houvesse isenção.</li>
+          <li><b>Taxa média:</b> coleta total a dividir pelo rendimento coletável total.</li>
+          <li><b>Rendimento isento:</b> percentagem do ano (100/75/50/25%) sobre o rendimento bruto, com o teto de 55 × IAS.</li>
+          <li><b>Parte tributada:</b> rendimento coletável total menos o rendimento isento.</li>
+          <li><b>Coleta com o regime:</b> parte tributada × taxa média. Depois retiram-se as deduções à coleta (250 € de despesas gerais e 600 € por dependente) e aplica-se o mínimo de existência.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Exemplo: 24 500 € no 5.º ano (50%)</h3>
+        <div class="tbl-wrap" style="margin-top:10px">
+          <table class="srctbl">
+            <tbody>
+              <tr><td>Rendimento coletável</td><td>24 500 € − 4 587,09 € = <b>19 912,91 €</b></td></tr>
+              <tr><td>Coleta total</td><td>escalões sobre 19 912,91 € = <b>3 239,60 €</b></td></tr>
+              <tr><td>Taxa média</td><td>3 239,60 ÷ 19 912,91 = <b>16,27%</b></td></tr>
+              <tr><td>Rendimento isento</td><td>50% × 24 500 € = <b>12 250,00 €</b></td></tr>
+              <tr><td>Parte tributada</td><td>19 912,91 − 12 250,00 = <b>7 662,91 €</b></td></tr>
+              <tr><td>IRS com o regime</td><td>7 662,91 × 16,27% − 250 € = <b>996,67 €</b></td></tr>
+              <tr><td>IRS sem o regime</td><td>3 239,60 − 250 = <b>2 989,60 €</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">Com os escalões em vigor em 2026 (Lei n.º 73-A/2025 e Decreto-Lei n.º 212/2026). A poupança neste caso é de 1 992,93 € — cerca de 67% do imposto que pagaria, e não os 50% da isenção nominal.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>As três armadilhas que fazem a conta falhar</h3>
+      <ul class="checklist">
+        <li><b>O teto de 29 542,15 € corta a isenção.</b> No 1.º ano, quem ganha mais de 29 542,15 € brutos não fica totalmente isento: a parte acima do teto paga IRS normalmente.</li>
+        <li><b>A isenção não reduz o IRS na mesma proporção.</b> Como o rendimento isento conta para a taxa, quem está num escalão alto poupa em euros, mas não em percentagem.</li>
+        <li><b>A opção é anual e não é automática.</b> Um ano sem opção na declaração é um ano de benefício perdido — e conta para os 10 anos se teve rendimentos.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limites">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Percentagens, teto e escalões em 2026</h2>
+      <p class="sub">Números oficiais usados pelo simulador, com a data de verificação.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Isenção por ano de gozo</h3>
+        <div class="tbl-wrap">
+          <table class="srctbl">
+            <thead><tr><th>Ano</th><th>Isenção</th><th>Teto anual de rendimento isento</th></tr></thead>
+            <tbody>
+              <tr><td>1.º</td><td>100%</td><td rowspan="4">29 542,15 € (55 × IAS 2026)</td></tr>
+              <tr><td>2.º a 4.º</td><td>75%</td></tr>
+              <tr><td>5.º a 7.º</td><td>50%</td></tr>
+              <tr><td>8.º a 10.º</td><td>25%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">IAS 2026: 537,13 € (Portaria n.º 480-A/2025/1, de 30 de dezembro). IAS previsto para 2027: 554,86 €, o que daria 30 517,30 € — a confirmar na portaria de 2027.</p>
+      </div>
+      <div class="card">
+        <h3>Escalões de IRS 2026 — continente</h3>
+        <div class="tbl-wrap">
+          <table class="srctbl">
+            <thead><tr><th>Rendimento coletável</th><th>Taxa</th></tr></thead>
+            <tbody>
+              <tr><td>Até 8 342 €</td><td>12,2%</td></tr>
+              <tr><td>8 342 € – 12 587 €</td><td>15,2%</td></tr>
+              <tr><td>12 587 € – 17 838 €</td><td>20,7%</td></tr>
+              <tr><td>17 838 € – 23 089 €</td><td>23,6%</td></tr>
+              <tr><td>23 089 € – 29 397 €</td><td>30,6%</td></tr>
+              <tr><td>29 397 € – 43 090 €</td><td>34,6%</td></tr>
+              <tr><td>43 090 € – 46 566 €</td><td>43,1%</td></tr>
+              <tr><td>46 566 € – 86 634 €</td><td>44,6%</td></tr>
+              <tr><td>Mais de 86 634 €</td><td>48,0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">Decreto-Lei n.º 212/2026, de 4 de novembro: taxas dos 6 primeiros escalões descem 0,3 a 0,5 pontos, com efeitos a 1 de janeiro de 2026. Açores e Madeira aplicam taxas 30% mais baixas.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>Quem fica de fora</h3>
+      <p class="prose">O artigo 12.º-B, n.º 9, do CIRS exclui quem beneficie ou tenha beneficiado do regime dos residentes não habituais, do incentivo fiscal à investigação científica e inovação ou do regime dos ex-residentes; quem tenha optado pelo regime do artigo 12.º-A; e quem não tenha a situação tributária regularizada. Ser dependente de outro agregado no ano em causa também afasta o regime.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="perguntas">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="card faq">
+      <details open>
+        <summary>Quem tem direito ao IRS Jovem em 2026?</summary>
+        <p>Quem tiver até 35 anos em 31 de dezembro do ano dos rendimentos, não seja dependente, obtenha rendimentos das categorias A ou B e faça a opção na declaração. A opção é anual e não há atribuição automática fora do IRS Automático.</p>
+      </details>
+      <details>
+        <summary>Qual é o limite da isenção em 2026?</summary>
+        <p>55 vezes o IAS, ou seja 29 542,15 € com o IAS de 537,13 €. Em 2025 o limite foi 28 737,50 €; para 2027 aponta-se para cerca de 30 517,30 €, mas só conta depois de publicada a portaria do IAS.</p>
+      </details>
+      <details>
+        <summary>Porque é que recebo menos do que 50% de poupança no 5.º ano?</summary>
+        <p>Porque o rendimento isento é englobado para determinar a taxa. O imposto é calculado sobre a totalidade, apura-se uma taxa média e só depois se aplica à parte não isenta. Daí a poupança ser proporcionalmente menor em salários altos.</p>
+      </details>
+      <details>
+        <summary>Os anos sem trabalho contam?</summary>
+        <p>Não. Só contam anos com rendimentos A ou B em que fez a opção. Se interromper, retoma os anos que faltavam, até 10, mas o regime termina sempre que ultrapassa os 35 anos.</p>
+      </details>
+      <details>
+        <summary>Recebo por recibos verdes. O simulador serve?</summary>
+        <p>Serve como estimativa: aplica o coeficiente de 0,75 das prestações de serviços e não deduz contribuições. Em recibos verdes há ainda a dedução das contribuições obrigatórias, pelo que o valor real costuma ser ligeiramente inferior ao apresentado.</p>
+      </details>
+      <details>
+        <summary>O subsídio de férias e de Natal conta para o limite?</summary>
+        <p>Sim. O limite é anual e aplica-se ao rendimento bruto do ano, incluindo subsídios. É por isso que o campo pede o rendimento anual e não o salário mensal.</p>
+      </details>
+      <details>
+        <summary>Como peço o IRS Jovem?</summary>
+        <p>Na declaração anual (Modelo 3), no anexo A (categoria A) ou B (categoria B), assinalando a opção pelo regime. No IRS Automático a AT avisa quando há indícios de que pode beneficiar.</p>
+      </details>
+      <details>
+        <summary>Isto substitui o meu contabilista?</summary>
+        <p>Não. É uma estimativa com os parâmetros de 2026 e não inclui deduções pessoais, retenções, rendimentos de outras categorias ou situações de tributação conjunta com rendimentos diferentes.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="card">
+      <h3 style="margin-bottom:8px">Fontes e data de verificação</h3>
+      <p class="small">Todas as referências foram consultadas a 3 de dezembro de 2026.</p>
+      <ul class="checklist" style="margin-top:10px">
+        <li><b>Código do IRS, artigo 12.º-B</b> (redação da Lei n.º 45-A/2024, de 31 de dezembro) — percentagens, limite de 55 × IAS, condições e exclusões. Portal das Finanças.</li>
+        <li><b>IAS 2026: 537,13 €</b> — Portaria n.º 480-A/2025/1, de 30 de dezembro, com efeitos a 1 de janeiro de 2026.</li>
+        <li><b>Escalões e taxas de IRS 2026</b> — artigo 68.º do CIRS; Lei n.º 73-A/2025 (OE2026) e Decreto-Lei n.º 212/2026, de 4 de novembro (descida das taxas dos 6 primeiros escalões, com efeitos retroativos a 1 de janeiro de 2026).</li>
+        <li><b>Dedução específica da categoria A: 8,54 × IAS = 4 587,09 €</b> — artigo 25.º do CIRS, na redação da Lei n.º 45-A/2024.</li>
+        <li><b>Mínimo de existência: 12 880 €</b> — artigo 70.º do CIRS, valores de 2026.</li>
+        <li><b>Folheto IRS Jovem 2025 e Ofício-Circulado n.º 20274/2025</b> da Autoridade Tributária — método de cálculo e exemplo de retenção.</li>
+      </ul>
+      <p class="legal">Este site não é aconselhamento fiscal. Os cálculos são indicativos e podem divergir da liquidação da Autoridade Tributária, que considera a situação fiscal completa de cada contribuinte.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>IRS Jovem Lab</h4>
+        <ul>
+          <li><a href="#simulador">Simulador do IRS Jovem</a></li>
+          <li><a href="#tabela">Poupança nos 10 anos</a></li>
+          <li><a href="#limites">Limites e escalões 2026</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Outras ferramentas gratuitas</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/fr-calc/">France · Chiffre Lab (DPE, micro-entreprise)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/">Deutschland · Kleinunternehmer-Rechner</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/es-calc/">España · calculadora de autónomos</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/nl-calc/">Nederland · Wet DBA-check 2027</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/it-calc/">Italia · Forfettario 2027</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Todas as ferramentas</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/taxcheck-kr/">세금체크 KR (Coreia)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B calculators</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">Ferramenta gratuita, sem registo e sem envio de dados. Os valores são estimativas para residentes fiscais em Portugal e não substituem a liquidação da Autoridade Tributária.</p>
+  </div>
+</footer>
+
+<script id="engine">
+/*PT-ENGINE-START*/
+var PTJ = (function () {
+  'use strict';
+
+  var IAS = 537.13;                  /* Portaria 480-A/2025/1 */
+  var CAP = 55 * IAS;                /* 29 542,15 € */
+  var DED_A_FIX = 8.54 * IAS;        /* 4 587,09 € */
+  var MIN_EXIST = 12880;             /* art. 70.º CIRS, 2026 */
+  var DED_GERAIS = 250;              /* despesas gerais familiares */
+  var DED_DEP = 600;
+  var TSU = 0.11;
+  /* escalões 2026: [limite superior, taxa] — DL 212/2026 (a partir de 1/1/2026) */
+  var BRACKETS = [
+    [8342, 0.122], [12587, 0.152], [17838, 0.207], [23089, 0.236],
+    [29397, 0.306], [43090, 0.346], [46566, 0.431], [86634, 0.446],
+    [Infinity, 0.48]
+  ];
+
+  function r2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
+
+  function pctForYear(y) {
+    if (y <= 1) return 1;
+    if (y <= 4) return 0.75;
+    if (y <= 7) return 0.5;
+    if (y <= 10) return 0.25;
+    return 0;
+  }
+
+  function multiplier(region) {
+    return (region === 'acores' || region === 'madeira') ? 0.7 : 1;
+  }
+
+  /* imposto por escalões, com multiplicador regional */
+  function taxOn(base, mult) {
+    if (!(base > 0)) return 0;
+    var total = 0, prev = 0;
+    for (var i = 0; i < BRACKETS.length; i++) {
+      var up = BRACKETS[i][0], rate = BRACKETS[i][1] * mult;
+      if (base > prev) {
+        total += (Math.min(base, up) - prev) * rate;
+      }
+      prev = up;
+      if (base <= up) break;
+    }
+    return total;
+  }
+
+  function solidarity(base) {
+    var s = 0;
+    if (base > 80000) s += (Math.min(base, 250000) - 80000) * 0.025;
+    if (base > 250000) s += (base - 250000) * 0.05;
+    return s;
+  }
+
+  function compute(o) {
+    var gross = Math.max(0, Number(o.gross) || 0);
+    var year = Math.min(10, Math.max(1, Number(o.year) || 1));
+    var age = Number(o.age) || 0;
+    var cat = o.cat === 'B' ? 'B' : 'A';
+    var mult = multiplier(o.region);
+    var joint = !!o.joint;
+
+    /* rendimento bruto ajustado e dedução específica */
+    var base = cat === 'B' ? gross * 0.75 : gross;
+    var ded = cat === 'B' ? 0 : Math.max(DED_A_FIX, TSU * gross);
+    var colet = Math.max(0, base - ded);
+
+    /* coleta total sem o regime (tributação conjunta divide por 2) */
+    var coletaTotal = joint ? taxOn(colet / 2, mult) * 2 : taxOn(colet, mult);
+    var taxaMedia = colet > 0 ? coletaTotal / colet : 0;
+
+    /* isenção */
+    var pct = pctForYear(year);
+    var cap = CAP;
+    var exempt = Math.min(base * pct, cap);
+
+    var part = Math.max(0, colet - exempt);
+    var coletaCom = part * taxaMedia;
+
+    /* deduções à coleta */
+    var dedColeta = DED_GERAIS + DED_DEP * Math.max(0, Math.min(5, Number(o.dep) || 0));
+    var irsBase = Math.max(0, coletaTotal - Math.min(dedColeta, coletaTotal)) + (joint ? 0 : solidarity(colet));
+    var irs = Math.max(0, coletaCom - Math.min(dedColeta, coletaCom)) + (joint ? 0 : solidarity(part));
+
+    /* mínimo de existência: o imposto não excede o rendimento coletável menos 12 880 € */
+    if (o.minExist !== false) {
+      var capTax = Math.max(0, colet - MIN_EXIST);
+      if (irsBase > capTax) irsBase = capTax;
+      if (irs > capTax) irs = capTax;
+    }
+
+    var tsu = cat === 'B' ? 0 : gross * TSU;
+    var net = gross - tsu - irs;
+    var saving = irsBase - irs;
+    var yearsLeft = Math.max(0, Math.min(10 - year + 1, 36 - age));
+
+    return {
+      gross: r2(gross), cat: cat, year: year, pct: pct, cap: r2(cap),
+      base: r2(base), ded: r2(ded), colet: r2(colet),
+      coletaTotal: r2(coletaTotal), taxaMedia: taxaMedia,
+      exempt: r2(exempt), part: r2(part), coletaCom: r2(coletaCom),
+      dedColeta: r2(dedColeta),
+      irsBase: r2(irsBase), irs: r2(irs), saving: r2(saving),
+      tsu: r2(tsu), net: r2(net),
+      net14: r2(net / 14), net12: r2(net / 12),
+      rateBase: gross > 0 ? irsBase / gross : 0,
+      rate: gross > 0 ? irs / gross : 0,
+      yearsLeft: yearsLeft
+    };
+  }
+
+  return {
+    IAS: IAS, CAP: CAP, DED_A: DED_A_FIX, MIN_EXIST: MIN_EXIST,
+    pctForYear: pctForYear, taxOn: taxOn, compute: compute, r2: r2
+  };
+})();
+/*PT-ENGINE-END*/
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var euro = new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 });
+  var euro0 = new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  var pctFmt = new Intl.NumberFormat('pt-PT', { style: 'percent', maximumFractionDigits: 1 });
+
+  function read() {
+    return {
+      gross: parseFloat($('gross').value) || 0,
+      cat: $('cat').value,
+      year: parseInt($('year').value, 10) || 1,
+      age: parseInt($('age').value, 10) || 27,
+      region: $('region').value,
+      joint: $('situation').value === 'joint',
+      dep: parseInt($('dep').value, 10) || 0,
+      minExist: $('minex').checked
+    };
+  }
+
+  function row(label, value, cls) {
+    var li = document.createElement('li');
+    li.className = 'res-item' + (cls ? ' ' + cls : ' ok');
+    li.innerHTML = '<span class="ri">' + (cls === 'warn' ? '!' : '✓') + '</span><div><b>' + label + '</b><span>' + value + '</span></div>';
+    return li;
+  }
+
+  function render() {
+    var o = read();
+    var r = PTJ.compute(o);
+
+    $('yearPill').innerHTML = '<b>' + r.year + '.º ano</b><span>' + pctFmt.format(r.pct) + ' isento</span>';
+    $('savingBig').textContent = euro.format(r.saving);
+    $('savingMonth').textContent = euro.format(r.saving / 12) + '/mês';
+    $('kExempt').textContent = euro0.format(r.exempt);
+    $('kIrsBase').textContent = euro0.format(r.irsBase);
+    $('kIrs').textContent = euro0.format(r.irs);
+    $('kRate').textContent = pctFmt.format(r.rate);
+    $('kNet14').textContent = euro0.format(r.net14);
+    $('kNet').textContent = euro0.format(r.net);
+
+    var v = $('verdict');
+    v.className = 'verdict ' + (r.saving > 0 ? 'good' : 'warn');
+    if (r.saving <= 0) {
+      v.className = 'verdict warn';
+      $('verdictWhy').textContent = 'Com estes valores o IRS Jovem não reduz o imposto: a isenção é absorvida pela dedução específica e pelas deduções à coleta. O mínimo de existência também pode já estar a zerar o IRS.';
+    } else {
+      $('verdictWhy').textContent = 'É ' + pctFmt.format(r.saving / (r.irsBase || 1)) + ' do IRS que pagaria sem o regime. A isenção nominal é de ' + pctFmt.format(r.pct) + ', mas o rendimento isento continua a contar para a taxa — daí a diferença.';
+    }
+
+    var list = $('breakdown');
+    list.innerHTML = '';
+    list.appendChild(row('Rendimento coletável', euro.format(r.colet) + ' = ' + euro.format(r.base) + (r.cat === 'A' ? ' − dedução específica de ' + euro.format(r.ded) : ' (coeficiente 0,75, sem dedução específica)')));
+    list.appendChild(row('Coleta sem o regime', euro.format(r.coletaTotal) + ' · taxa média de ' + pctFmt.format(r.taxaMedia)));
+    list.appendChild(row('Rendimento isento', euro.format(r.exempt) + ' (teto de ' + euro.format(r.cap) + ')', r.exempt >= r.cap ? 'warn' : 'ok'));
+    list.appendChild(row('Parte tributada', euro.format(r.part) + ' × taxa média = ' + euro.format(r.coletaCom)));
+    list.appendChild(row('Deduções à coleta', euro.format(r.dedColeta) + ' (250 € de despesas gerais' + (o.dep ? ' + ' + o.dep + ' × 600 €' : '') + ')'));
+    list.appendChild(row('IRS a pagar', euro.format(r.irs) + ' · ' + pctFmt.format(r.rate) + ' do bruto'));
+    if (r.cat === 'A') {
+      list.appendChild(row('Segurança Social (11%)', euro.format(r.tsu) + ' · líquido de ' + euro.format(r.net) + ' por ano'));
+    } else {
+      list.appendChild(row('Contribuições', 'não incluídas nesta estimativa de recibos verdes'));
+    }
+    list.appendChild(row('Anos de regime que restam', r.yearsLeft + (r.yearsLeft === 1 ? ' ano (limite dos 35)' : ' anos (limite dos 35)'), r.yearsLeft <= 1 ? 'warn' : 'ok'));
+
+    var hint = $('grossHint');
+    var monthly = r.gross / 14;
+    hint.textContent = euro.format(monthly) + ' × 14 meses = ' + euro.format(r.gross) + ' por ano. Inclua subsídios de férias e de Natal.';
+
+    renderTable(o, r);
+  }
+
+  function renderTable(o, r) {
+    var tb = $('yearTable').querySelector('tbody');
+    tb.innerHTML = '';
+    for (var y = 1; y <= 10; y++) {
+      var oo = { gross: o.gross, cat: o.cat, year: y, age: o.age, region: o.region, joint: o.joint, dep: o.dep, minExist: o.minExist };
+      var x = PTJ.compute(oo);
+      var tr = document.createElement('tr');
+      tr.style.cursor = 'pointer';
+      if (y === r.year) tr.style.background = '#f0f7f2';
+      tr.innerHTML = '<td>' + y + '.º' + (y === r.year ? ' ←' : '') + '</td>' +
+        '<td>' + pctFmt.format(x.pct) + '</td>' +
+        '<td>' + euro.format(x.exempt) + '</td>' +
+        '<td>' + euro.format(x.irs) + '</td>' +
+        '<td>' + euro.format(x.net) + '</td>' +
+        '<td>' + euro.format(x.saving) + '</td>';
+      (function (yy) {
+        tr.addEventListener('click', function () {
+          $('year').value = String(yy);
+          render();
+          $('simulador').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      })(y);
+      tb.appendChild(tr);
+    }
+    $('tableNote').textContent = 'Valores com ' + euro.format(o.gross) + ' de ' + (o.cat === 'A' ? 'salário bruto' : 'rendimento de recibos verdes') + ' em todos os anos, sem aumentos. O IRS de cada ano é calculado com a taxa média desse mesmo ano.';
+  }
+
+  ['gross', 'cat', 'year', 'age', 'region', 'situation', 'dep', 'minex'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('calc').addEventListener('click', render);
+  $('form').addEventListener('reset', function () { setTimeout(render, 0); });
+
+  /* deep link para partilha e testes: ?gross=42000&year=1 */
+  try {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('gross')) $('gross').value = qs.get('gross');
+    if (qs.get('year')) $('year').value = qs.get('year');
+    if (qs.get('age')) $('age').value = qs.get('age');
+    if (qs.get('cat')) $('cat').value = qs.get('cat');
+    if (qs.get('region')) $('region').value = qs.get('region');
+  } catch (e) {}
+
+  render();
+})();
+</script>
+
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="pt" data-report-title="IRS Jovem 2026 — resultado" data-report-target="#resultCard" data-cta-href="https://jwrkh0943-ctrl.github.io/pt-calc/#tabela" data-cta-label="Ver os 10 anos" data-cta-note="Poupança ano a ano"></script>
+</body>
+</html>
