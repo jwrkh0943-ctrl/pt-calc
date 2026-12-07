@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: rulecalc-seo-funnel
+  group: rulecalc-adsense-policy-${{ github.repository }}
   cancel-in-progress: false
 
 jobs:
@@ -71,6 +71,10 @@ jobs:
               if nav >= 0:
                   pos = start + nav
                   return text[:pos] + '      <a href="privacy.html">%s</a>\n    ' % label + text[pos:]
+              ul = region.rfind("</ul>")
+              if ul >= 0:
+                  pos = start + ul
+                  return text[:pos] + '            <li><a href="privacy.html">%s</a></li>\n          ' % label + text[pos:]
               pos = f
               return text[:pos] + '<p><a href="privacy.html">%s</a></p>' % label + text[pos:]
 
@@ -122,7 +126,7 @@ jobs:
           PYEOF
       - name: Apply pt-calc
         env:
-          RC_POLICY_CFG: "eyJyZXBsYWNlIjogW1sicHJpdmFjeS5odG1sIiwgIk7Do28gaMOhIHB1YmxpY2lkYWRlIHBlcnNvbmFsaXphZGEsIGNvbnRhIG5lbSBmb3JtdWzDoXJpbyBkZSBjb250YWN0by4iLCAiTsOjbyBow6EgY29udGEgbmVtIGZvcm11bMOhcmlvIGRlIGNvbnRhY3RvLiJdLCBbInByaXZhY3kuaHRtbCIsICI8aDI+Q29va2llczwvaDI+IiwgIlxuICAgICAgPGgyPlB1YmxpY2lkYWRlIGUgY29va2llcyBkZSB0ZXJjZWlyb3M8L2gyPlxuICAgICAgPHA+RXN0ZSBzaXRlIMOpIHN1c3RlbnRhZG8gcG9yIHB1YmxpY2lkYWRlIGUgdXNhIG8gR29vZ2xlIEFkU2Vuc2UuIEZvcm5lY2Vkb3JlcyBleHRlcm5vcywgaW5jbHVpbmRvIGEgR29vZ2xlLCB1dGlsaXphbSBjb29raWVzIHBhcmEgYXByZXNlbnRhciBhbsO6bmNpb3MgY29tIGJhc2UgZW0gdmlzaXRhcyBhbnRlcmlvcmVzIGEgZXN0ZSBvdSBhIG91dHJvcyBzaXRlcy4gQSB1dGlsaXphw6fDo28gZGUgY29va2llcyBwdWJsaWNpdMOhcmlvcyBwZWxhIEdvb2dsZSBwZXJtaXRlIMOgIEdvb2dsZSBlIGFvcyBzZXVzIHBhcmNlaXJvcyBtb3N0cmFyLWxoZSBhbsO6bmNpb3MgY29tIGJhc2UgbmEgc3VhIHZpc2l0YSBhIGVzdGUgc2l0ZSBlL291IGEgb3V0cm9zIHNpdGVzLiBQb2RlIGRlc2F0aXZhciBhIHB1YmxpY2lkYWRlIHBlcnNvbmFsaXphZGEgbmFzIDxhIGhyZWY9XCJodHRwczovL3d3dy5nb29nbGUuY29tL3NldHRpbmdzL2Fkc1wiIHJlbD1cIm5vb3BlbmVyXCI+RGVmaW5pw6fDtWVzIGRlIGFuw7puY2lvcyBkYSBHb29nbGU8L2E+IGUgcmVjdXNhciBjb29raWVzIGRlIGZvcm5lY2Vkb3JlcyBleHRlcm5vcyBlbSA8YSBocmVmPVwiaHR0cHM6Ly93d3cuYWJvdXRhZHMuaW5mby9jaG9pY2VzL1wiIHJlbD1cIm5vb3BlbmVyXCI+YWJvdXRhZHMuaW5mbzwvYT4uIE5vIEVFRSwgbm8gUmVpbm8gVW5pZG8gZSBuYSBTdcOtw6dhIGEgcHVibGljaWRhZGUgcGVyc29uYWxpemFkYSBleGlnZSBjb25zZW50aW1lbnRvLCBxdWUgcG9kZSByZXRpcmFyIGxpbXBhbmRvIG9zIGRhZG9zIGRvIHNpdGUuIE9zIGNvb2tpZXMgZGUgYW7DoWxpc2UgKF9nYSwgX2dhXyopIGR1cmFtIGF0w6kgZG9pcyBhbm9zIGUgcG9kZW0gc2VyIHJlY3VzYWRvcyBjb20gbyBjb21wbGVtZW50byBkZSBleGNsdXPDo28gZG8gR29vZ2xlIEFuYWx5dGljcywgdW0gYmxvcXVlYWRvciBkZSBhbsO6bmNpb3Mgb3UgYXMgZGVmaW5pw6fDtWVzIGRvIG5hdmVnYWRvci48L3A+XG4gICAgICA8aDI+Q29va2llczwvaDI+Il0sIFsicHJpdmFjeS5odG1sIiwgIjMgZGljZW1icmUgMjAyNiIsICI3IGRlIGRlemVtYnJvIGRlIDIwMjYiXV19"
+          RC_POLICY_CFG: "eyJyZXBsYWNlIjogW1sicHJpdmFjeS5odG1sIiwgIk7Do28gaMOhIHB1YmxpY2lkYWRlIHBlcnNvbmFsaXphZGEsIGNvbnRhIG5lbSBmb3JtdWzDoXJpbyBkZSBjb250YWN0by4iLCAiTsOjbyBow6EgY29udGEgbmVtIGZvcm11bMOhcmlvIGRlIGNvbnRhY3RvLiJdLCBbInByaXZhY3kuaHRtbCIsICI8aDI+Q29va2llczwvaDI+IiwgIlxuICAgICAgPGgyPlB1YmxpY2lkYWRlIGUgY29va2llcyBkZSB0ZXJjZWlyb3M8L2gyPlxuICAgICAgPHA+RXN0ZSBzaXRlIMOpIHN1c3RlbnRhZG8gcG9yIHB1YmxpY2lkYWRlIGUgdXNhIG8gR29vZ2xlIEFkU2Vuc2UuIEZvcm5lY2Vkb3JlcyBleHRlcm5vcywgaW5jbHVpbmRvIGEgR29vZ2xlLCB1dGlsaXphbSBjb29raWVzIHBhcmEgYXByZXNlbnRhciBhbsO6bmNpb3MgY29tIGJhc2UgZW0gdmlzaXRhcyBhbnRlcmlvcmVzIGEgZXN0ZSBvdSBhIG91dHJvcyBzaXRlcy4gQSB1dGlsaXphw6fDo28gZGUgY29va2llcyBwdWJsaWNpdMOhcmlvcyBwZWxhIEdvb2dsZSBwZXJtaXRlIMOgIEdvb2dsZSBlIGFvcyBzZXVzIHBhcmNlaXJvcyBtb3N0cmFyLWxoZSBhbsO6bmNpb3MgY29tIGJhc2UgbmEgc3VhIHZpc2l0YSBhIGVzdGUgc2l0ZSBlL291IGEgb3V0cm9zIHNpdGVzLiBQb2RlIGRlc2F0aXZhciBhIHB1YmxpY2lkYWRlIHBlcnNvbmFsaXphZGEgbmFzIDxhIGhyZWY9XCJodHRwczovL3d3dy5nb29nbGUuY29tL3NldHRpbmdzL2Fkc1wiIHJlbD1cIm5vb3BlbmVyXCI+RGVmaW5pw6fDtWVzIGRlIGFuw7puY2lvcyBkYSBHb29nbGU8L2E+IGUgcmVjdXNhciBjb29raWVzIGRlIGZvcm5lY2Vkb3JlcyBleHRlcm5vcyBlbSA8YSBocmVmPVwiaHR0cHM6Ly93d3cuYWJvdXRhZHMuaW5mby9jaG9pY2VzL1wiIHJlbD1cIm5vb3BlbmVyXCI+YWJvdXRhZHMuaW5mbzwvYT4uIE5vIEVFRSwgbm8gUmVpbm8gVW5pZG8gZSBuYSBTdcOtw6dhIGEgcHVibGljaWRhZGUgcGVyc29uYWxpemFkYSBleGlnZSBjb25zZW50aW1lbnRvLCBxdWUgcG9kZSByZXRpcmFyIGxpbXBhbmRvIG9zIGRhZG9zIGRvIHNpdGUuIE9zIGNvb2tpZXMgZGUgYW7DoWxpc2UgKF9nYSwgX2dhXyopIGR1cmFtIGF0w6kgZG9pcyBhbm9zIGUgcG9kZW0gc2VyIHJlY3VzYWRvcyBjb20gbyBjb21wbGVtZW50byBkZSBleGNsdXPDo28gZG8gR29vZ2xlIEFuYWx5dGljcywgdW0gYmxvcXVlYWRvciBkZSBhbsO6bmNpb3Mgb3UgYXMgZGVmaW5pw6fDtWVzIGRvIG5hdmVnYWRvci48L3A+XG4gICAgICA8aDI+Q29va2llczwvaDI+Il0sIFsicHJpdmFjeS5odG1sIiwgIjMgZGljZW1icmUgMjAyNiIsICI3IGRlIGRlemVtYnJvIGRlIDIwMjYiXV0sICJpbnNlcnRfbGFiZWwiOiAiUHJpdmFjaWRhZGUifQ=="
         run: python3 /tmp/policy_runner.py
       - name: Commit changes
         run: |
